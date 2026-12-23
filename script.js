@@ -1,3 +1,13 @@
+// Klik kartu layanan/promo -> form booking terisi otomatis
+document.querySelectorAll('[data-layanan]').forEach(function (card) {
+  card.addEventListener('click', function () {
+    var select = document.getElementById('f-layanan');
+    select.value = card.getAttribute('data-layanan');
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function () { document.getElementById('f-nama').focus({ preventScroll: true }); }, 600);
+  });
+});
+
 // Booking form -> WhatsApp klinik
 document.getElementById('booking-form').addEventListener('submit', function (e) {
   e.preventDefault();
@@ -16,3 +26,11 @@ document.getElementById('booking-form').addEventListener('submit', function (e) 
 // Tanggal booking tidak boleh sebelum hari ini
 var tglInput = document.getElementById('f-tanggal');
 tglInput.min = new Date().toISOString().split('T')[0];
+
+// Animasi muncul saat scroll
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
